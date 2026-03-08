@@ -74,9 +74,12 @@ df_filled["city"].fillna("Unknown", inplace=True)
 print(f"\nAfter filling: {df_filled.isnull().sum().sum()} missing values remaining")
 
 # ✅ EXERCISE 2.1: Use SimpleImputer to fill numeric columns with mean
-# from sklearn.impute import SimpleImputer
-# imputer = SimpleImputer(strategy="mean")
-# 👈 YOUR CODE — fit_transform on numeric columns
+imputer = SimpleImputer(strategy="mean")
+df_imputed = df.copy()
+df_imputed[["age", "salary", "experience"]] = imputer.fit_transform(
+    df[["age", "salary", "experience"]]
+)
+print(f"After SimpleImputer: {df_imputed[['age', 'salary', 'experience']].isnull().sum().sum()} missing")
 
 
 # ──────────────────────────────────────────────────────
@@ -105,8 +108,8 @@ print(f"\nOne-Hot Encoding (city) — first 3 rows:")
 print(city_dummies.head(3))
 
 # ✅ EXERCISE 3.1: One-hot encode the "education" column
-edu_dummies = None  # 👈 YOUR CODE HERE (use pd.get_dummies)
-# print(f"Education dummies:\n{edu_dummies.head(3)}")
+edu_dummies = pd.get_dummies(df_filled["education"], prefix="edu")
+print(f"Education dummies:\n{edu_dummies.head(3)}")
 
 
 # ──────────────────────────────────────────────────────

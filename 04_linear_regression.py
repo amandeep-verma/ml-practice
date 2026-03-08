@@ -55,24 +55,20 @@ We find w and b using the "Normal Equation":
 # Flatten for manual calculation
 X_flat = X.flatten()
 
-# ✅ EXERCISE: Implement linear regression from scratch
 # Step 1: Calculate means
-x_mean = None  # 👈 YOUR CODE HERE
-y_mean = None  # 👈 YOUR CODE HERE
+x_mean = X_flat.mean()
+y_mean = y.mean()
 
 # Step 2: Calculate weight (slope)
-# w = sum((x - x_mean) * (y - y_mean)) / sum((x - x_mean)^2)
-w = None  # 👈 YOUR CODE HERE
+w = np.sum((X_flat - x_mean) * (y - y_mean)) / np.sum((X_flat - x_mean) ** 2)
 
 # Step 3: Calculate bias (intercept)
-# b = y_mean - w * x_mean
-b = None  # 👈 YOUR CODE HERE
+b = y_mean - w * x_mean
 
-# Uncomment after implementing:
-# print(f"From scratch: y = {w:.4f} * x + {b:.2f}")
-# predictions_scratch = w * X_flat + b
-# mse_scratch = np.mean((y - predictions_scratch) ** 2)
-# print(f"MSE (scratch): {mse_scratch:.2f}")
+print(f"From scratch: y = {w:.4f} * x + {b:.2f}")
+predictions_scratch = w * X_flat + b
+mse_scratch = np.mean((y - predictions_scratch) ** 2)
+print(f"MSE (scratch): {mse_scratch:.2f}")
 
 
 # ──────────────────────────────────────────────────────
@@ -162,8 +158,8 @@ print("""
 """)
 
 # ✅ EXERCISE 1: Predict price of a 2000 sq ft house
-predicted_price = None  # 👈 YOUR CODE HERE
-# print(f"Predicted price for 2000 sq ft: ${predicted_price[0]:.2f}K")
+predicted_price = model.predict(np.array([[2000]]))
+print(f"Predicted price for 2000 sq ft: ${predicted_price[0]:.2f}K")
 
 
 print("\n✅ File ran successfully!")

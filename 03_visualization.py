@@ -137,38 +137,59 @@ print("  ✅ Saved: plot_05_subplots.png")
 # ✅ EXERCISES — Create your own plots!
 # ──────────────────────────────────────────────────────
 print("\n" + "=" * 50)
-print("YOUR EXERCISES")
-print("=" * 50)
+print("\n--- 6. EXERCISE: Two-Class Scatter Plot ---")
 
-"""
-✅ EXERCISE 1: Create a scatter plot with TWO classes
-   - Generate 50 points centered at (2, 2) for class "A"
-   - Generate 50 points centered at (6, 6) for class "B"
-   - Color them differently, add a legend
-   - This simulates a classification dataset!
+np.random.seed(42)
+class_a_x = np.random.normal(2, 1, 50)
+class_a_y = np.random.normal(2, 1, 50)
+class_b_x = np.random.normal(6, 1, 50)
+class_b_y = np.random.normal(6, 1, 50)
 
-✅ EXERCISE 2: Create a correlation heatmap
-   - Generate a DataFrame with 5 random columns
-   - Use df.corr() to get the correlation matrix
-   - Use plt.imshow() or seaborn.heatmap() to visualize it
-
-✅ EXERCISE 3: Create a "before and after" subplot
-   - Left plot: raw, noisy data
-   - Right plot: same data after smoothing (use rolling mean)
-"""
-
-# EXERCISE 1 — Uncomment and complete:
-# np.random.seed(42)
-# class_a_x = np.random.normal(2, 1, 50)
-# class_a_y = np.random.normal(2, 1, 50)
-# class_b_x = np.random.normal(6, 1, 50)
-# class_b_y = np.random.normal(6, 1, 50)
-# plt.figure(figsize=(8, 6))
-# 👈 YOUR CODE HERE — plot both classes with different colors
-# plt.savefig("plot_exercise1.png", dpi=100)
-# plt.close()
-# print("  ✅ Saved: plot_exercise1.png")
+plt.figure(figsize=(8, 6))
+plt.scatter(class_a_x, class_a_y, alpha=0.7, label="Class A", color="#4CAF50",
+            edgecolors="white", s=60)
+plt.scatter(class_b_x, class_b_y, alpha=0.7, label="Class B", color="#FF5722",
+            edgecolors="white", s=60)
+plt.xlabel("Feature 1")
+plt.ylabel("Feature 2")
+plt.title("Two-Class Classification Dataset")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.savefig("plot_06_two_classes.png", dpi=100)
+plt.close()
+print("  ✅ Saved: plot_06_two_classes.png")
 
 
-print("\n🎨 All example plots generated! Check the PNG files in this directory.")
-print("Now try the exercises at the bottom of the file.")
+# ──────────────────────────────────────────────────────
+# 7. EXERCISE: Correlation Heatmap
+# ──────────────────────────────────────────────────────
+print("--- 7. EXERCISE: Correlation Heatmap ---")
+
+np.random.seed(42)
+heatmap_df = pd.DataFrame({
+    "Feature_1": np.random.randn(100),
+    "Feature_2": np.random.randn(100),
+})
+heatmap_df["Feature_3"] = heatmap_df["Feature_1"] * 0.8 + np.random.randn(100) * 0.3
+heatmap_df["Feature_4"] = -heatmap_df["Feature_2"] * 0.6 + np.random.randn(100) * 0.5
+heatmap_df["Feature_5"] = np.random.randn(100)
+
+corr = heatmap_df.corr()
+plt.figure(figsize=(8, 6))
+im = plt.imshow(corr, cmap="coolwarm", vmin=-1, vmax=1)
+plt.colorbar(im, label="Correlation")
+plt.xticks(range(len(corr.columns)), corr.columns, rotation=45)
+plt.yticks(range(len(corr.columns)), corr.columns)
+for i in range(len(corr)):
+    for j in range(len(corr)):
+        plt.text(j, i, f"{corr.iloc[i, j]:.2f}", ha="center", va="center",
+                 color="white" if abs(corr.iloc[i, j]) > 0.5 else "black", fontsize=10)
+plt.title("Feature Correlation Heatmap")
+plt.tight_layout()
+plt.savefig("plot_07_heatmap.png", dpi=100)
+plt.close()
+print("  ✅ Saved: plot_07_heatmap.png")
+
+
+print("\n🎨 All plots generated! Check the PNG files in this directory.")
