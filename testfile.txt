@@ -1,0 +1,2 @@
+Create a rag application with a UI that can upload a PDF and ask questions about it. Use the following tools:
+and add a text search option to search in the uploaded pdf. 
